@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import SoundRing from "@/components/kit/SoundRing";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -108,30 +107,22 @@ const HeroShapeSplit = ({
               </div>
             </div>
 
-            <div className="relative my-[1.5rem] flex items-center justify-center p-6 sm:p-10 md:p-12 w-full min-h-[300px] sm:min-h-[420px] md:min-h-[480px]">
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-visible">
-                <div className="aspect-square w-[90vw] max-w-[620px] sm:max-w-[700px] md:max-w-[780px] relative pointer-events-none">
-                  <SoundRing />
+            <h1
+              aria-label={title}
+              className="mt-[1.5rem] text-balance text-center text-[length:calc(var(--text-h1)*0.85)] leading-[1.05] tracking-[-0.04em] [overflow-wrap:anywhere] max-w-[48rem]"
+            >
+              {words.map((word, i) => (
+                <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
+                  <motion.div
+                    initial={reduce ? false : { y: "110%" }}
+                    animate={go ? { y: "0%" } : undefined}
+                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
+                  >
+                    {word}
+                  </motion.div>
                 </div>
-              </div>
-
-              <h1
-                aria-label={title}
-                className="relative z-10 text-balance text-center text-[length:calc(var(--text-h1)*0.85)] leading-[1.05] tracking-[-0.04em] [overflow-wrap:anywhere] max-w-[48rem]"
-              >
-                {words.map((word, i) => (
-                  <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
-                    <motion.div
-                      initial={reduce ? false : { y: "110%" }}
-                      animate={go ? { y: "0%" } : undefined}
-                      transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
-                    >
-                      {word}
-                    </motion.div>
-                  </div>
-                ))}
-              </h1>
-            </div>
+              ))}
+            </h1>
 
             {description && (
               <motion.p
