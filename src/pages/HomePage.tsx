@@ -7,12 +7,13 @@ import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanel
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import SiriusLogoModel from "@/components/models/SiriusLogoModel";
 
 export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="ribbon"
+        model={<SiriusLogoModel />}
         fixed={{
           sm: {
             y: 0.8,
