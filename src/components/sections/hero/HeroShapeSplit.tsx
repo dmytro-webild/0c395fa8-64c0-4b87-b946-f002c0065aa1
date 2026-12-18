@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import SoundRing from "@/components/kit/SoundRing";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -85,11 +86,11 @@ const HeroShapeSplit = ({
   return (
     <section
       aria-label={ariaLabel ?? "Intro"}
-      className={cn("relative overflow-x-clip text-foreground", className)}
+      className={cn("relative overflow-x-clip text-foreground bg-black", className)}
     >
-      <div className="relative min-h-svh overflow-hidden">
-        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
+      <div className="relative min-h-svh overflow-hidden flex flex-col justify-center">
+        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col items-center justify-center pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
+          <div className="relative z-10 flex flex-col items-center text-center max-w-[54rem] mx-auto w-full">
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
               <p className="sr-only">{tag}</p>
               <div aria-hidden="true" className="flex whitespace-nowrap">
@@ -107,36 +108,44 @@ const HeroShapeSplit = ({
               </div>
             </div>
 
-            <h1
-              aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
-            >
-              {words.map((word, i) => (
-                <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={go ? { y: "0%" } : undefined}
-                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
-                  >
-                    {word}
-                  </motion.div>
+            <div className="relative my-[1.5rem] flex items-center justify-center p-6 sm:p-10 md:p-12 w-full min-h-[300px] sm:min-h-[420px] md:min-h-[480px]">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-visible">
+                <div className="aspect-square w-[90vw] max-w-[620px] sm:max-w-[700px] md:max-w-[780px] relative pointer-events-none">
+                  <SoundRing />
                 </div>
-              ))}
-            </h1>
+              </div>
+
+              <h1
+                aria-label={title}
+                className="relative z-10 text-balance text-center text-[length:calc(var(--text-h1)*0.85)] leading-[1.05] tracking-[-0.04em] [overflow-wrap:anywhere] max-w-[48rem]"
+              >
+                {words.map((word, i) => (
+                  <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
+                    <motion.div
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={go ? { y: "0%" } : undefined}
+                      transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
+                    >
+                      {word}
+                    </motion.div>
+                  </div>
+                ))}
+              </h1>
+            </div>
 
             {description && (
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
+                className="mt-[0.5rem] max-w-[34rem] text-balance text-center text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em]"
               >
                 {description}
               </motion.p>
             )}
 
             {(primaryButton || secondaryButton) && (
-              <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
+              <div className="mt-[1.75rem] flex w-full flex-col sm:flex-row items-center justify-center gap-4 lg:mt-[2.25rem]">
                 {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
                 {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
               </div>
@@ -148,7 +157,7 @@ const HeroShapeSplit = ({
               initial={reduce ? false : { opacity: 0 }}
               animate={go ? { opacity: 1 } : undefined}
               transition={{ duration: slow, ease, delay: 0.5 }}
-              className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
+              className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-1/2 -translate-x-1/2 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
             >
               <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
                 <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />
